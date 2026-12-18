@@ -15,7 +15,7 @@
     {
       "name": "clickable-next-steps",
       "source": "./clickable-next-steps",
-      "description": "Makes every next step and to-do start with a click, filled in as far as possible. Works without the other two"
+      "description": "Makes every next step and to-do start with a click, filled in as far as possible, and opens the links in WhatsApp or the browser. Works without the other two"
     }
   ]
 }

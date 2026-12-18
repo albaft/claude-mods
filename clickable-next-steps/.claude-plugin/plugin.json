@@ -1,6 +1,6 @@
 {
   "name": "clickable-next-steps",
-  "version": "1.0.0",
-  "description": "Makes every next step and to-do start with a click: a link to the right page, chat or form, filled in as far as possible",
+  "version": "1.1.0",
+  "description": "Makes every next step and to-do start with a click: a link to the right page, chat or form, filled in as far as possible. On a Mac, opens WhatsApp links in WhatsApp and other web links in the default browser",
   "author": { "name": "Alba" }
 }

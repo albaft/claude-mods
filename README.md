@@ -4,8 +4,8 @@ Made for the Claude desktop app (Code tab). Take one or both: neither needs the 
 
 | Package | What it does | What's in it |
 |---|---|---|
-| **1. Answer layout** | Every reply in the same order: a **▸ Working** button that folds away the progress, a bigger **Answer**, then **Files** and **Next**, each in its own box | Rules: [answer-layout.md](answer-layout/answer-layout.md). Mods: `working-fold` and `answer-heading` |
-| **2. Clickable next steps** | Every next step and to-do starts with a click: the right page, the right chat with the draft typed in, a search already filled in | Rules: [SKILL.md](clickable-next-steps/SKILL.md), also a plugin |
+| **1. Answer layout** | Every reply in the same order: a **▸ Working** button that folds away the progress, a bigger **Answer**, then **Files** and **Next**, each in its own box. Files are clickable: a `.md` opens inside Claude, anything else (PDF, HTML, Excel, image) in your Mac's default app, and a right-click offers "Show in Finder" | Rules: [answer-layout.md](answer-layout/answer-layout.md). Mods: `working-fold` and `answer-heading` |
+| **2. Clickable next steps** | Every next step and to-do starts with a click: the right page, the right chat with the draft typed in, a search already filled in | Rules: [SKILL.md](clickable-next-steps/SKILL.md). Plugin `clickable-next-steps`: the same rules as a skill, and a mod that opens the links in WhatsApp or your browser |
 
 ## Install: paste a prompt into Claude
 
@@ -25,24 +25,26 @@ Set up the "Answer layout" package from https://github.com/albaft/claude-mods fo
 
 ```text
 Set up the "Clickable next steps" package from https://github.com/albaft/claude-mods for me.
-1. Read clickable-next-steps/SKILL.md in that repo, tell me in a few lines what it does and whether anything looks unsafe. Wait for my yes.
-2. Save it, word for word, as ~/.claude/rules/clickable-next-steps.md, so it applies in every session.
-3. Ask me if I have a to-do list, a board (artifact) or a skill it should apply to as well. If I do, show me what you'd change there before changing it.
+1. Download the repo into a temporary folder, read everything in clickable-next-steps, and tell me in a few lines what it does and whether anything looks unsafe. Wait for my yes.
+2. Save clickable-next-steps/SKILL.md, word for word, as ~/.claude/rules/clickable-next-steps.md, so it applies in every session.
+3. Install the plugin for my user, so links open in WhatsApp or my browser: claude plugin marketplace add albaft/claude-mods, then claude plugin install clickable-next-steps@alba-mods. If "claude" isn't found, use the newest one inside ~/Library/Application Support/Claude/claude-code/.
+4. Ask me if I have a to-do list, a board (artifact) or a skill it should apply to as well. If I do, show me what you'd change there before changing it.
+5. Check that the rules file and the plugin are in place and tell me to open a new session.
 ```
 
-**Only for one thing, not for every session?** Skip step 2 and paste this instead: `Read clickable-next-steps/SKILL.md in https://github.com/albaft/claude-mods and apply it to <my to-do list, board or skill>.` Or install it as a skill Claude picks up when a task needs it: `claude plugin install clickable-next-steps@alba-mods`.
+**Only for one thing, not for every session?** Paste this instead: `Read clickable-next-steps/SKILL.md in https://github.com/albaft/claude-mods and apply it to <my to-do list, board or skill>.` Or install only the plugin: Claude then uses the rules when a task needs them.
 
 ## Good to know
 
 - **Package 1:** the mods draw the layout and the rules make Claude write it, so you need both. `working-fold` also works alone.
-- **Package 2 without package 1:** links work, but the desktop app opens them in its own side panel. With `answer-heading`, they open in WhatsApp or your browser.
+- **Package 2** opens links in WhatsApp or your browser by itself, with or without package 1. A web link in the same paragraph as a file link or a code block, or between two of them, opens in the app's side panel.
 
 ## Known limits of the mods
 
 - A grey line that groups several steps ("Ran 2 commands") stays visible under a closed Working on the desktop app: the app draws it whatever the mod returns.
 - A turn whose context is compacted partway through does not fold: its updates and grey lines stay visible.
 - Changing a mod during a turn can upset that turn's fold. Update between turns, then restart.
-- WhatsApp and web links open outside the Claude app on a Mac only, and only links up to 2,048 characters.
+- WhatsApp and web links open outside the Claude app on a Mac only, and only links up to 2,048 characters. Links to Claude artifacts stay in the app.
 
 Hidden rows are drawn as zero-height boxes, a technique from the "textless" mod in [HeyCubit/effortless](https://github.com/HeyCubit/effortless). That is what removes the empty gaps under a closed Working.
 
@@ -50,4 +52,4 @@ Hidden rows are drawn as zero-height boxes, a technique from the "textless" mod 
 
 Paste into Claude: `Update the packages I have from https://github.com/albaft/claude-mods: the rules files in ~/.claude/rules and the mods. Show me what changed first.`
 
-By hand, for the mods: `claude plugin marketplace update alba-mods`, then `claude plugin update working-fold@alba-mods` and `claude plugin update answer-heading@alba-mods`, then restart the session.
+By hand, for the mods: `claude plugin marketplace update alba-mods`, then `claude plugin update <name>@alba-mods` for each one you have, then restart the session.
