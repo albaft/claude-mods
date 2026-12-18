@@ -1,0 +1,14 @@
+*{box-sizing:border-box;margin:0}
+body{width:1000px;background:#f5f4ef;color:#1f1e1c;font:16px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;padding:36px}
+.win{background:#fdfcfa;border:1px solid #dedbd2;border-radius:14px;padding:26px 30px 30px;position:relative}
+.you{margin:0 0 22px auto;width:fit-content;max-width:70%;background:#efede6;border-radius:14px;padding:10px 16px}
+.work{font-weight:600;margin-bottom:16px}
+.box{border:1px solid #cfcbc0;border-radius:10px;padding:16px 20px;margin-top:16px}
+h1{font-size:25px;font-weight:600;line-height:1.2;margin-bottom:12px}
+h2{font-size:18px;font-weight:600;margin-bottom:10px}
+p+p{margin-top:8px}
+a{color:#1a62b8;text-decoration:underline;text-underline-offset:3px}
+blockquote{border-left:3px solid #cfcbc0;padding-left:14px}
+.note{position:absolute;font-size:14px;line-height:1.35;color:#9a3d12;background:#fdf0e7;border:1px solid #eebd9d;border-radius:8px;padding:7px 11px;width:235px}
+.cap{font-size:14px;color:#6b675d;margin-top:14px}
+.cur{position:absolute;width:20px;height:24px}

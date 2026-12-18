@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tag{font-size:14px;font-weight:600;margin-bottom:10px}.off{color:#6b675d}.on{color:#1d6b3c}
+ol{padding-left:22px}li+li{margin-top:9px}
+.arrow{text-align:center;color:#6b675d;margin:18px 0 12px;font-size:15px}
+.app{border:1px solid #cfcbc0;border-radius:12px;overflow:hidden;background:#fff}.bar{background:#ebe8df;padding:8px 14px;font-size:14px;font-weight:600}
+.in{padding:14px}.field{border:1px solid #cfcbc0;border-radius:9px;padding:10px 12px;font-size:15px}
+.row{display:flex;gap:10px;align-items:flex-end}.btn{background:#1d6b3c;color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f2 .field small{display:block;color:#6b675d;font-size:12px}
+</style>
+<div class="cols">
+  <div class="win"><div class="tag off">Without</div><ol><li>Message Sam about the weekend</li><li>Book the flights</li><li>Email the hotel about late check-in</li></ol></div>
+  <div class="win"><div class="tag on">With clickable next steps</div><ol><li><a>Open chat with Sam, draft typed in</a></li><li><a>Open Skyscanner, Madrid to Lisbon, Fri 5 to Sun 7 Mar</a></li><li><a>Open the email to the hotel, draft typed in</a></li></ol></div>
+</div>
+<p class="arrow">One click on step 1 or 2 opens this. You only finish it:</p>
+<div class="cols">
+  <div class="app"><div class="bar">WhatsApp: Sam</div><div class="in row"><div class="field" style="flex:1">Hey Sam! Shall we take the Friday evening flight? Then we have all of Saturday in Lisbon 😊</div><div class="btn">Send</div></div></div>
+  <div class="app"><div class="bar">Browser: flight search</div><div class="in f2"><div class="field"><small>From</small>Madrid</div><div class="field"><small>To</small>Lisbon</div><div class="field"><small>Depart</small>Fri 5 Mar</div><div class="field"><small>Return</small>Sun 7 Mar</div></div></div>
+</div>
+<p class="cap">Drawn example with made-up content. Works in a chat reply, a to-do list, a board or a skill.</p>

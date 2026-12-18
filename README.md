@@ -7,6 +7,18 @@ Made for the Claude desktop app (Code tab). Take one or both: neither needs the 
 | **1. Answer layout** | Every reply in the same order: a **▸ Working** button that folds away the progress, a bigger **Answer**, then **Files** and **Next**, each in its own box. Files are clickable: a `.md` opens inside Claude, anything else (PDF, HTML, Excel, image) in your Mac's default app, and a right-click offers "Show in Finder" | Rules: [answer-layout.md](answer-layout/answer-layout.md). Mods: `working-fold` and `answer-heading` |
 | **2. Clickable next steps** | Every next step and to-do starts with a click: the right page, the right chat with the draft typed in, a search already filled in | Rules: [SKILL.md](clickable-next-steps/SKILL.md). Plugin `clickable-next-steps`: the same rules as a skill, and a mod that opens the links in WhatsApp or your browser |
 
+## What they look like
+
+### 1. Answer layout
+
+![A Claude reply in the answer layout: a folded Working button, then Answer, Files and Next each in a box, with a right-click menu "Show in Finder" on a file](examples/answer-layout.png)
+
+### 2. Clickable next steps
+
+![Three to-dos without and with clickable next steps: each one becomes a link that opens the chat, the flight search or the email already filled in](examples/clickable-next-steps.png)
+
+Both pictures are drawn examples with made-up content.
+
 ## Install: paste a prompt into Claude
 
 Open a new session in the Claude desktop app (Code tab, on your Mac, not in the cloud), and paste the prompt for the package you want. Start a new session afterwards.
