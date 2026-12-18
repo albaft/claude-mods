@@ -1,70 +1,53 @@
-# Claude mods: Working fold and answer boxes
+# Two packages for Claude on a Mac
 
-Two mods for the Claude desktop app (Code tab) that make long replies easier to read.
+Made for the Claude desktop app (Code tab). Take one or both: neither needs the other.
 
-- **working-fold**: when a turn ends, everything Claude did before its answer (short progress updates and the grey tool lines) folds under one **▸ Working** button at the top, closed by default. Click to open it in its real order, click again to close.
-- **answer-heading**: draws the **Answer** heading a size bigger, puts the Answer, Files and Next sections of a reply each in a thin rounded box, and makes file links under Files open in their default app, with "Show in Finder" on right-click.
+| Package | What it does | What's in it |
+|---|---|---|
+| **1. Answer layout** | Every reply in the same order: a **▸ Working** button that folds away the progress, a bigger **Answer**, then **Files** and **Next**, each in its own box | Rules: [answer-layout.md](answer-layout/answer-layout.md). Mods: `working-fold` and `answer-heading` |
+| **2. Clickable next steps** | Every next step and to-do starts with a click: the right page, the right chat with the draft typed in, a search already filled in | Rules: [SKILL.md](clickable-next-steps/SKILL.md), also a plugin |
 
-Each works without the other.
+## Install: paste a prompt into Claude
 
-## Install
+Open a new session in the Claude desktop app (Code tab, on your Mac, not in the cloud), and paste the prompt for the package you want. Start a new session afterwards.
 
-In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `albaft/claude-mods`, then add **working-fold** and **answer-heading**.
+### 1. Answer layout
 
-At the prompt of a terminal session:
-
-```
-/plugin install working-fold --marketplace albaft/claude-mods
-/plugin install answer-heading --marketplace albaft/claude-mods
-```
-
-From a shell:
-
-```bash
-claude plugin install working-fold --marketplace albaft/claude-mods
+```text
+Set up the "Answer layout" package from https://github.com/albaft/claude-mods for me.
+1. Download the repo into a temporary folder, read the answer-layout rules and the two mods (working-fold and answer-heading), and tell me in a few lines what they do and whether anything looks unsafe. Wait for my yes.
+2. Save answer-layout/answer-layout.md, word for word, as ~/.claude/rules/answer-layout.md. If my CLAUDE.md or rules already say how answers should look, show me the conflict first.
+3. Install the two mods for my user: claude plugin marketplace add albaft/claude-mods, then claude plugin install working-fold@alba-mods and claude plugin install answer-heading@alba-mods. If "claude" isn't found, use the newest one inside ~/Library/Application Support/Claude/claude-code/.
+4. Check that all three are in place and tell me to open a new session.
 ```
 
-```bash
-claude plugin install answer-heading --marketplace albaft/claude-mods
+### 2. Clickable next steps
+
+```text
+Set up the "Clickable next steps" package from https://github.com/albaft/claude-mods for me.
+1. Read clickable-next-steps/SKILL.md in that repo, tell me in a few lines what it does and whether anything looks unsafe. Wait for my yes.
+2. Save it, word for word, as ~/.claude/rules/clickable-next-steps.md, so it applies in every session.
+3. Ask me if I have a to-do list, a board (artifact) or a skill it should apply to as well. If I do, show me what you'd change there before changing it.
 ```
 
-Answer `y` to add the marketplace, then pick the user scope. New sessions load the mods at start; open sessions after a restart.
+**Only for one thing, not for every session?** Skip step 2 and paste this instead: `Read clickable-next-steps/SKILL.md in https://github.com/albaft/claude-mods and apply it to <my to-do list, board or skill>.` Or install it as a skill Claude picks up when a task needs it: `claude plugin install clickable-next-steps@alba-mods`.
 
-## What answer-heading needs from Claude
+## Good to know
 
-working-fold needs nothing. answer-heading only acts on replies written in this layout, so add the block below to your `~/.claude/CLAUDE.md` (replies without it look as before):
+- **Package 1:** the mods draw the layout and the rules make Claude write it, so you need both. `working-fold` also works alone.
+- **Package 2 without package 1:** links work, but the desktop app opens them in its own side panel. With `answer-heading`, they open in WhatsApp or your browser.
 
-```markdown
-## Answer layout
-
-Every reply in this order, with a `---` rule between parts:
-
-1. Short one-line updates before each step while working (the Working button folds them).
-2. `## Answer` on its own line, then the answer.
-3. `## Files`: one paragraph per file created or changed, `.md` files first, each the file
-   name as a link with a short explanation in brackets. A `.md` in bold, linked straight to
-   the `.md`: `**[notes.md](docs/notes.md)** (what changed)`. Any other file as a plain link:
-   `[chart.png](out/chart.png) (what it shows)`. Paths relative to the session's folder.
-   Skip when no file changed.
-4. `## Next`: one next action in a bold blockquote, with a time estimate.
-5. A closing `---`.
-
-A `.md` link opens formatted in Claude, and its right-click menu has the app's own
-"Show in Finder". Links to other files are drawn by answer-heading: a click opens the
-file in its default app, and a right-click on the reply offers "Show in Finder" for each.
-Run buttons and file links work under Files only: the mod draws the Answer and Next text.
-When a message is only a Run button press, reply with the single word "Opened."
-(answer-heading hides that reply).
-```
-
-## Known limits
+## Known limits of the mods
 
 - A grey line that groups several steps ("Ran 2 commands") stays visible under a closed Working on the desktop app: the app draws it whatever the mod returns.
 - A turn whose context is compacted partway through does not fold: its updates and grey lines stay visible.
 - Changing a mod during a turn can upset that turn's fold. Update between turns, then restart.
+- WhatsApp and web links open outside the Claude app on a Mac only, and only links up to 2,048 characters.
 
 Hidden rows are drawn as zero-height boxes, a technique from the "textless" mod in [HeyCubit/effortless](https://github.com/HeyCubit/effortless). That is what removes the empty gaps under a closed Working.
 
 ## Update
 
-`claude plugin marketplace update alba-mods`, then `claude plugin update working-fold@alba-mods` and `claude plugin update answer-heading@alba-mods`, then restart the session.
+Paste into Claude: `Update the packages I have from https://github.com/albaft/claude-mods: the rules files in ~/.claude/rules and the mods. Show me what changed first.`
+
+By hand, for the mods: `claude plugin marketplace update alba-mods`, then `claude plugin update working-fold@alba-mods` and `claude plugin update answer-heading@alba-mods`, then restart the session.

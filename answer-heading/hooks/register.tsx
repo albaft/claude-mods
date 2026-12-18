@@ -89,6 +89,24 @@ export function splitFiles(files: string, cwd: string): FilesSplit {
   return { appText: app.join('\n').trim(), otherText: other.join('\n\n'), others }
 }
 
+// Links open outside the app on the Mac (2 and 3 Dec 2026).
+// The desktop app opens a web link in its own side panel. So on the Mac the mod opens every https link in Answer and
+// Next itself: a WhatsApp link in the WhatsApp app (whatsapp://send, the draft typed in), any other link in the
+// default browser (Chrome). Only claude.ai artifact links (the boards) stay in the app, where their buttons work.
+// In a cloud session the engine is not on the Mac, so nothing changes there.
+const WEB_LINK = /\]\((https:\/\/[^)\s]+)\)/g
+const STAYS_IN_APP = /^https:\/\/claude\.ai\/(?:code\/)?artifact\//
+
+export function sendLinks(text: string): string[] {
+  return [...text.matchAll(WEB_LINK)].map(m => m[1] ?? '')
+    .filter(l => l !== '' && l.length <= 2048 && !STAYS_IN_APP.test(l)).slice(0, 256)
+}
+
+export function appUrl(href: string): string {
+  const m = /^https:\/\/api\.whatsapp\.com\/send\/?\?(.*)$/.exec(href)
+  return m ? 'whatsapp://send?' + m[1] : href
+}
+
 // The mod-drawn files of each message, by its id, for the right-click menu.
 const filesOf = new Map<string, OtherFile[]>()
 
@@ -123,18 +141,32 @@ function pathOfLink(href: string, others: OtherFile[]): string | null {
 // second next() is silently dropped: that hid Files and Next, 18 Nov 2026).
 // So the mod draws the Answer and Next itself, with Markdown, and hands the
 // app only Files, whose file links and Run buttons need the app's own drawing.
-function drawAnswer($: EngineInterface, e: RenderInput, parts: AnswerSplit, files: unknown, split: FilesSplit) {
+function drawAnswer($: EngineInterface, e: RenderInput, parts: AnswerSplit, files: unknown, split: FilesSplit, onMac: boolean) {
   const { Box, Text, Markdown } = $.ui.resolve(e)
+  // Answer and Next text, with the one-tap send links opened in their app on the Mac (see sendLinks).
+  const md = (text: string, key: string) => {
+    const links = onMac ? sendLinks(text) : []
+    return links.length === 0 ? (
+      <Markdown text={text} />
+    ) : (
+      <Markdown
+        key={`${key}-${e.requestId}`}
+        text={text}
+        pressableLinks={links}
+        onLinkPress={link => openFile($, ['open', appUrl(link.href)])}
+      />
+    )
+  }
   const box = { borderStyle: 'round', borderColor: 'promptBorder', paddingX: 'md', paddingY: 'sm' } as const
   return (
     <Box flexDirection="column" rowGap="md">
       {parts.before !== '' && <Markdown text={parts.before} />}
-      {/* rowGap: about one line of space under the heading (Alba: "too squished"). */}
+      {/* rowGap: about one line of space under the heading (it looked too squished). */}
       <Box flexDirection="column" rowGap="md" {...box}>
         <Text size="title" weight="semibold">
           Answer
         </Text>
-        {parts.body !== '' && <Markdown text={parts.body} />}
+        {parts.body !== '' && md(parts.body, 'answer')}
       </Box>
       {(files !== null || split.otherText !== '') && (
         <Box flexDirection="column" {...box}>
@@ -153,7 +185,7 @@ function drawAnswer($: EngineInterface, e: RenderInput, parts: AnswerSplit, file
       )}
       {parts.next !== '' && (
         <Box flexDirection="column" {...box}>
-          <Markdown text={parts.next} />
+          {md(parts.next, 'next')}
         </Box>
       )}
     </Box>
@@ -182,7 +214,14 @@ export const register: Register = on => {
     // The one piece the app draws: the Files heading and the .md lines.
     const files =
       split.appText === '' ? null : await next({ ...e, props: { ...e.props, text: split.appText, isFirstOfReply: false } })
-    return drawAnswer($, e, found, files, split)
+    let onMac = false
+    try {
+      const info = await $.session.info()
+      onMac = info.platform === 'macos' && info.isHosted !== true
+    } catch {
+      // No session info (a test, an older engine): draw links as the app does.
+    }
+    return drawAnswer($, e, found, files, split, onMac)
   })
 
   // Right-click on a message with mod-drawn files: one Show in Finder row per

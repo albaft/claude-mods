@@ -1,4 +1,5 @@
 import { expect, test } from 'claude-code/testing'
+import { appUrl, sendLinks } from './hooks/register'
 
 const message = (id: string, text: string) =>
   ({
@@ -124,4 +125,20 @@ test('a reply without an Answer heading is left alone', async ($, on) => {
   expect((await ui.find({ type: 'Text', text: /engine:/ }))?.text).toBe('engine:Checking the files.')
   expect(await ui.find({ type: 'Text', text: 'Answer' })).toBeUndefined()
   await ui.unmount()
+})
+
+// One-tap send links (2 Dec 2026): found in the text, and WhatsApp links turned into the app's own link.
+test('sendLinks finds every web link except the boards', () => {
+  const text = 'a [Open chat](https://api.whatsapp.com/send/?phone=34600&text=Hi%20there) b [Gmail](https://mail.google.com/mail/?authuser=me@example.com&view=cm&to=x) c [site](https://claude.ai/code) d [board](https://claude.ai/artifact/abc123) e [file](docs/x.md)'
+  expect(sendLinks(text)).toEqual([
+    'https://api.whatsapp.com/send/?phone=34600&text=Hi%20there',
+    'https://mail.google.com/mail/?authuser=me@example.com&view=cm&to=x',
+    'https://claude.ai/code',
+  ])
+})
+
+test('appUrl opens WhatsApp links in the app and leaves mail links as they are', () => {
+  expect(appUrl('https://api.whatsapp.com/send/?text=Hey%20Sam')).toBe('whatsapp://send?text=Hey%20Sam')
+  expect(appUrl('https://api.whatsapp.com/send?phone=1&text=x')).toBe('whatsapp://send?phone=1&text=x')
+  expect(appUrl('https://mail.google.com/mail/?view=cm')).toBe('https://mail.google.com/mail/?view=cm')
 })

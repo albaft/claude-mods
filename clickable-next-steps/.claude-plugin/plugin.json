@@ -1,0 +1,6 @@
+{
+  "name": "clickable-next-steps",
+  "version": "1.0.0",
+  "description": "Makes every next step and to-do start with a click: a link to the right page, chat or form, filled in as far as possible",
+  "author": { "name": "Alba" }
+}

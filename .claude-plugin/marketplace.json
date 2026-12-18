@@ -10,7 +10,12 @@
     {
       "name": "answer-heading",
       "source": "./answer-heading",
-      "description": "Draws the Answer heading bigger and boxes the Answer section"
+      "description": "Draws the Answer heading bigger, boxes the Answer, Files and Next sections, and opens their links in the right app"
+    },
+    {
+      "name": "clickable-next-steps",
+      "source": "./clickable-next-steps",
+      "description": "Makes every next step and to-do start with a click, filled in as far as possible. Works without the other two"
     }
   ]
 }
